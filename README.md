@@ -20,8 +20,13 @@ cd dsc-180a-quarter-1-project
 python3 -m scripts.challenge analyze
 ```
 
-**All necessary data is included.** Keep `data/` and `results/` in their existing
-locations. The command reads `results/challenge_scale/raw.jsonl` and rebuilds:
+Cloning downloads the task definitions in `data/` and the recorded model responses
+in `results/`. Keep both folders at the repository root. The analysis reads
+`results/challenge_scale/raw.jsonl` and writes three CSVs alongside it. To check
+the regenerated tables against the published versions, run
+`git diff --exit-code -- results/challenge_scale`. An empty diff means they match.
+
+Files in the main study:
 
 | File in `results/challenge_scale/` | Contents |
 |---|---|
@@ -100,7 +105,7 @@ python3 -m scripts.challenge analyze  # restore improved-scoring CSVs
 
 ## Earlier tone and hint experiments
 
-These remain as supporting research for the paper:
+From the same repository root, run these commands in order to reproduce the supporting results in the paper:
 
 | Study | Data | Reproduction command |
 |---|---|---|
