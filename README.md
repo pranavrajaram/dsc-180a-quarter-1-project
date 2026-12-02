@@ -103,20 +103,13 @@ python3 -m scripts.challenge analyze --scoring strict
 python3 -m scripts.challenge analyze  # restore improved-scoring CSVs
 ```
 
-## Earlier tone and hint experiments
-
-From the same repository root, run these commands in order to reproduce the supporting results in the paper:
+### Other tables cited in the report
 
 | Study | Data | Reproduction command |
 |---|---|---|
 | Seven prompt conditions, coding and mathematics; 560 responses | `results/full_run/` | `python3 -m scripts.experiment analyze --output results/full_run` |
 | Paired tone comparisons and adjusted p-values | Same saved responses | `python3 -m scripts.study_analysis` |
 | Two model sizes, three tones, with/without wrong hints; 480 responses | `results/model_hint/` | `python3 -m scripts.followup analyze` |
-
-The superseded 240-follow-up pilot is available in
-[Git history](https://github.com/pranavrajaram/dsc-180a-quarter-1-project/tree/da09089/results/challenge).
-It is not needed to reproduce the current study. Reports are maintained separately
-and are not included in this repository.
 
 ## Collect fresh model responses
 
@@ -151,12 +144,7 @@ saved-response analysis reproduces the reported numbers without inference.
 `collect` creates both first answers and follow-ups in the selected folder, then
 analyzes them. Repeating the command resumes saved trials only when configuration,
 source hashes, data, and model versions match. Use one collector per folder.
-API errors stop collection rather than counting as wrong answers. Original
-collection code is preserved at commit `0c6bbc2`.
-
-To collect the earlier experiments, use `python3 -m scripts.experiment run --output
-results/full_run_reproduction` or `python3 -m scripts.followup run --output
-results/model_hint_reproduction`. The coding runner requires macOS process isolation.
+API errors stop collection rather than counting as wrong answers.
 
 ## Datasets and tests
 
